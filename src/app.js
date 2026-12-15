@@ -1,24 +1,11 @@
+import express from "express";
 
-import express from 'express';
+const app = express();
 
-export const createApp = () => {
-  const app = express();
+app.use(express.json());
 
-  // Configuración
-  app.disable('x-powered-by');
+app.get("/health", (req, res) => {
+  res.json({ status: "ok" });
+});
 
-  // Middlewares
-  app.use(express.json());
-  app.use(express.urlencoded({ extended: true }));
-
-  // Health check
-  app.get('/health', (req, res) => {
-    res.status(200).json({
-      success: true,
-      message: 'Server is running',
-      timestamp: new Date().toISOString()
-    });
-  });
-
-  return app;
-};
+export default app;

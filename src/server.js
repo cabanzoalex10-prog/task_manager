@@ -1,30 +1,18 @@
+import app from "./app.js";
+import { testConnection } from "./shared/infraestructura/bd/MySQLConecction.js";
 
-import 'dotenv/config';
+const PORT = process.env.PORT || 3000;
 
-import { createApp } from './app.js';
+async function startServer() {
+  const connected = await testConnection();
 
-const PORT = Number(process.env.PORT) || 3000;
+  if (!connected) {
+    console.warn("El servidor iniciará, pero la conexión a MySQL falló.");
+  }
 
-const app = createApp();
-
-const server = app.listen(PORT, () => {
-  console.log(`Server running at http://localhost:${PORT}`);
-});
-
-// Graceful shutdown
-const shutdown = (signal) => {
-  console.log(`${signal} received. Closing server...`);
-
-  server.close((error) => {
-    if (error) {
-      console.error('Error closing server:', error);
-      process.exitCode = 1;
-      return;
-    }
-
-    console.log('Server closed successfully');
+  app.listen(PORT, () => {
+    console.log(`Servidor corriendo en http://localhost:${PORT}`);
   });
-};
+}
 
-process.on('SIGINT', () => shutdown('SIGINT'));
-process.on('SIGTERM', () => shutdown('SIGTERM'));
+startServer();
