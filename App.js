@@ -1,5 +1,4 @@
-import ExpressConfiguracion from './src/modulos/usuarios/infraestructura/configuracion/ExpressConfiguracion.js
-import { buildUserModule } from './src/modules/users/infrastructure/config/container.js';
+import ExpressConfiguracion from './src/modulos/usuarios/infraestructura/configuracion/ExpressConfiguracion.js'
 
 class App {
   constructor({ port = process.env.PORT || 3000 } = {}) {
