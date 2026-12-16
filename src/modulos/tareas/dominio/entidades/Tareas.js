@@ -1,5 +1,5 @@
 export class Tareas {
-  constructor({ Id = null, titulo, descripcion, notas, fecha_inicio, fecha_fin, usuario_id,estatus }) {
+  constructor({ id = null, titulo, descripcion, notas, fecha_inicio, fecha_fin, usuario_id,estatus }) {
     this.id = id;
     this.titulo = titulo;
     this.descripcion = descripcion;
